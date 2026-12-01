@@ -1,0 +1,7 @@
+node_modules/
+.env
+server/uploads/*.pdf
+client/dist/
+server/public/
+.DS_Store
+*.log
