@@ -1,0 +1,136 @@
+# InkFlow — Campus Print-Shop FIFO Queue &amp; Lab Manual System
+
+**Live Deployment Link:** [https://inkflow-campus-print-queue.onrender.com](YOUR_RENDER_URL_HERE)
+
+## Evaluator Quick-Test Guide
+
+- **Student Portal:** `/` (Print Desk, Lab Manuals `/manuals`, Live Token Tracker `/track`, Order Cart `C`)
+- **Shopkeeper Board:** `/admin` (or click **Staff Portal** in the bottom footer / press `Alt + A`)
+- **Demo Shopkeeper PIN:** `1234`
+
+---
+
+## Problem &amp; Solution
+
+Campus print shops commonly deal with crowded counters, files scattered across WhatsApp and USB drives, manual page counting, and inconsistent pricing for B&amp;W/color prints, double-sided discounts, and spiral binding.
+
+**InkFlow** replaces that ad-hoc workflow with a single web application:
+- Students upload multiple PDFs or images, get automated page counts and deterministic ₹ INR pricing, add pre-printed department lab manuals, and receive a sequential daily FIFO token (`#IF-101`, `#IF-102`, ...).
+- Shopkeepers work through a PIN-protected, oldest-first (`createdAt: 1`) queue, preview or download attached files, and mark orders **Picked Up**—which automatically deletes the uploaded files from disk while preserving the order record in MongoDB.
+
+---
+
+## Core Features
+
+- **Student Multi-File Print Desk (`/print`)**: Drag-and-drop upload for up to 10 files (`.pdf`, `.jpg`, `.jpeg`, `.png`, `.webp`), server-side PDF page detection via `pdf-parse` (with manual fallback), automatic 1-page counting for images, live ₹ INR bill calculation, and a shared **Order Cart** (`C`).
+- **Multi-Semester Lab Manuals Store (`/manuals`)**: Pre-seeded 20-item B.Tech catalog spanning **1st Sem – 7th Sem** plus universal practical record files (₹60–₹130), with semester filter pills, search, live stock badges, and atomic stock decrementing on checkout.
+- **Live Token Tracker (`/track`)**: Case-insensitive lookup by `#IF-XXX` token or student roll number with a 4-stage status tracker (`Queued → Printing → Ready → Picked Up`) and live queue position.
+- **Shopkeeper Counter Board (`/admin`)**: PIN-authenticated JWT dashboard with daily metrics (Total Orders, Pending Queue, Today's Revenue), strict FIFO queue table, inline PDF/image preview modal, one-click status transitions, automatic file cleanup on handover, and a **Lab Manuals Stock** management tab.
+
+---
+
+## System Architecture &amp; Tech Stack
+
+```text
++-----------------------------------+       HTTPS / JSON + Multipart
+|  React 18 + Vite + Tailwind CSS   |  <---------------------------------+
+|  (Print Desk, Manuals, Cart,      |                                    |
+|   Track Order, Shopkeeper Board)  |                                    |
++-----------------------------------+                                    |
+                                                                         v
++-----------------------------------------------------------------------------+
+|  Two-Stage Docker Container (node:20-alpine) on Render                      |
+|                                                                             |
+|  +-----------------------------------+    +------------------------------+  |
+|  |  Express 4 REST API (CommonJS)    |    |  Static React Bundle         |  |
+|  |  • Multer (PDF/Image disk upload) |    |  (/server/public)            |  |
+|  |  • pdf-parse (page count)         |    +------------------------------+  |
+|  |  • JWT auth (shopkeeper PIN)      |                                      |
+|  +-----------------------------------+                                      |
++-----------------------------------------------------------------------------+
+                 |                                      |
+                 v                                      v
+      +---------------------+                +-----------------------+
+      |  MongoDB Atlas      |                |  Local Ephemeral Disk |
+      |  (Order, Counter,   |                |  (/server/uploads)    |
+      |   LabManual)        |                |  Auto-unlinked on     |
+      +---------------------+                |  PickedUp             |
+                                             +-----------------------+
+```
+
+---
+
+## API Endpoints Reference
+
+| Method | Endpoint | Auth | Description |
+| --- | --- | --- | --- |
+| `GET` | `/api/health` | Public | Service health check |
+| `POST` | `/api/auth/login` | Public | Verify `SHOPKEEPER_PIN` and issue 12h JWT |
+| `POST` | `/api/orders` | Public | Create print/manual order (`files` multipart + `labManuals` JSON), generate `#IF-XXX` token |
+| `GET` | `/api/orders/track/:query` | Public | Track orders by `tokenNumber` or `rollNumber` |
+| `GET` | `/api/orders/admin` | Bearer JWT | List orders in strict FIFO order (`createdAt: 1`) + daily stats |
+| `PATCH` | `/api/orders/admin/:id/status` | Bearer JWT | Update status; auto-deletes uploaded files when set to `PickedUp` |
+| `GET` | `/api/orders/admin/:id/download` | Bearer JWT | Stream or download attached file (`?fileIndex=0`, `?download=true`) |
+| `GET` | `/api/manuals` | Public | List lab manuals (optional `?semester=` filter) |
+| `POST` | `/api/manuals/admin` | Bearer JWT | Add a new lab manual or practical file |
+| `PATCH` | `/api/manuals/admin/:id` | Bearer JWT | Update manual `price`, `stock`, or `isAvailable` |
+
+---
+
+## Local Setup
+
+### 1. Environment Variables
+Copy `.env.example` to `.env` in the repository root and set your values:
+
+```bash
+cp .env.example .env
+```
+
+```env
+PORT=5000
+MONGO_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/inkflow?retryWrites=true&w=majority
+SHOPKEEPER_PIN=1234
+JWT_SECRET=supersecretinkflowkey
+```
+
+### 2. Install Dependencies
+```bash
+cd server && npm install
+cd ../client && npm install
+```
+
+### 3. Run in Development
+Start the Express API (port `5000`):
+```bash
+cd server
+npm run dev
+```
+
+In a second terminal, start the Vite dev server (port `5173`, proxying `/api` to `http://localhost:5000`):
+```bash
+cd client
+npm run dev
+```
+
+---
+
+## Docker Run Instructions
+
+Build the two-stage production image (builds `/client` into `/server/public`):
+
+```bash
+docker build -t inkflow .
+```
+
+Run the container:
+
+```bash
+docker run -d -p 5000:5000 \
+  -e MONGO_URI="your_mongodb_connection_string" \
+  -e SHOPKEEPER_PIN="1234" \
+  -e JWT_SECRET="supersecretinkflowkey" \
+  --name inkflow-app \
+  inkflow
+```
+
+The application will be available at `http://localhost:5000`.
