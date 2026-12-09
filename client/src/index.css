@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    overscroll-behavior-x: auto;
+  }
+
+  html {
+    background-color: #F6F5F1;
+  }
+
+  body {
+    @apply bg-canvas text-obsidian font-sans;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-obsidian;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .saas-card {
+    @apply bg-white border border-canvas-border rounded-xl shadow-elevated;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-pine-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-pine-700 focus:outline-none focus:ring-2 focus:ring-pine-600/30 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-obsidian {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-obsidian px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-obsidian-soft focus:outline-none focus:ring-2 focus:ring-obsidian/25 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-canvas-border bg-white px-4 py-2.5 text-sm font-semibold text-obsidian shadow-sm transition-all hover:bg-canvas-subtle hover:border-canvas-borderDark focus:outline-none focus:ring-2 focus:ring-canvas-borderDark disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-canvas-border bg-white px-3.5 py-2 text-sm text-obsidian placeholder:text-obsidian-muted/65 shadow-sm transition-colors focus:border-pine-600 focus:outline-none focus:ring-2 focus:ring-pine-600/15;
+  }
+
+  .label-mono {
+    @apply block font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-obsidian-muted;
+  }
+
+  .kbd-badge {
+    @apply inline-flex items-center justify-center rounded border border-canvas-border bg-canvas-subtle px-1.5 py-0.5 font-mono text-[10px] font-semibold leading-none text-obsidian-muted;
+  }
+}
