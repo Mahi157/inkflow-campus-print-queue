@@ -141,3 +141,10 @@ The application will be available at `http://localhost:5000`.
 - **Double-Sided Discount:** 20% off per-page rate
 - **Spiral Binding:** +?30 flat per copy
 - **Lab Manuals & Record Files:** ?60 – ?130 based on semester catalog
+
+## Keyboard Navigation Shortcuts
+- `1` — Jump to Print Desk (/print)
+- `2` — Jump to Lab Manuals (/manuals)
+- `3` — Jump to Live Token Tracker (/track)
+- `C` — Toggle Order Cart Drawer
+- `Alt + A` — Open Shopkeeper Counter Login (/admin)
