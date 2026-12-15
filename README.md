@@ -134,3 +134,10 @@ docker run -d -p 5000:5000 \
 ```
 
 The application will be available at `http://localhost:5000`.
+
+## Pricing Rules Breakdown
+- **Black & White Print:** ?2 per page
+- **Color Print:** ?10 per page
+- **Double-Sided Discount:** 20% off per-page rate
+- **Spiral Binding:** +?30 flat per copy
+- **Lab Manuals & Record Files:** ?60 – ?130 based on semester catalog
