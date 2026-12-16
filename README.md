@@ -157,3 +157,9 @@ The application will be available at `http://localhost:5000`.
 
 ## File Privacy & Auto-Cleanup
 Uploaded student PDFs and images are stored temporarily on disk and automatically unlinked (s.promises.unlink) the moment an order is marked **Picked Up**, ensuring sensitive academic documents never linger on the server.
+
+## Render Cloud Deployment Steps
+1. Create a **New Web Service** on Render connected to this GitHub repository.
+2. Select **Docker** as the runtime environment.
+3. Configure MONGO_URI, SHOPKEEPER_PIN, and JWT_SECRET in Render Environment Variables.
+4. Deploy and verify /api/health returns HTTP 200.
