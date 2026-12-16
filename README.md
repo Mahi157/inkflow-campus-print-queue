@@ -148,3 +148,9 @@ The application will be available at `http://localhost:5000`.
 - `3` — Jump to Live Token Tracker (/track)
 - `C` — Toggle Order Cart Drawer
 - `Alt + A` — Open Shopkeeper Counter Login (/admin)
+
+## Database Collections Overview
+- **orders:** Stores student metadata, uploaded file paths, print specs, lab manuals, INR total, and lifecycle status.
+- **counters:** Atomic daily sequence tracker generating #IF-101, #IF-102, etc.
+- **labmanuals:** Multi-semester B.Tech practical catalog with real-time stock counts.
+- **grievances:** Student support tickets (#GRV-101) linked to order tokens.
