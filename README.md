@@ -154,3 +154,6 @@ The application will be available at `http://localhost:5000`.
 - **counters:** Atomic daily sequence tracker generating #IF-101, #IF-102, etc.
 - **labmanuals:** Multi-semester B.Tech practical catalog with real-time stock counts.
 - **grievances:** Student support tickets (#GRV-101) linked to order tokens.
+
+## File Privacy & Auto-Cleanup
+Uploaded student PDFs and images are stored temporarily on disk and automatically unlinked (s.promises.unlink) the moment an order is marked **Picked Up**, ensuring sensitive academic documents never linger on the server.
