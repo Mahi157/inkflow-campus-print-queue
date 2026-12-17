@@ -168,3 +168,8 @@ Uploaded student PDFs and images are stored temporarily on disk and automaticall
 - Razorpay / UPI QR payment verification integration
 - Automated WhatsApp/Email webhook alerts on order completion
 - Thermal receipt printer ESC/POS direct formatting
+
+## Security & Input Validation
+- Path-traversal protection on file preview/download routes
+- Strict MIME-type allowlist (pplication/pdf, image/jpeg, image/png, image/webp)
+- Constant-time PIN comparison and 12-hour signed JWT sessions
