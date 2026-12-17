@@ -163,3 +163,8 @@ Uploaded student PDFs and images are stored temporarily on disk and automaticall
 2. Select **Docker** as the runtime environment.
 3. Configure MONGO_URI, SHOPKEEPER_PIN, and JWT_SECRET in Render Environment Variables.
 4. Deploy and verify /api/health returns HTTP 200.
+
+## Planned Enhancements
+- Razorpay / UPI QR payment verification integration
+- Automated WhatsApp/Email webhook alerts on order completion
+- Thermal receipt printer ESC/POS direct formatting
