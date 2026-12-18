@@ -178,3 +178,8 @@ Uploaded student PDFs and images are stored temporarily on disk and automaticall
 - Responsive mobile-first layout for campus smartphones and counter tablets
 - Native trackpad/touchscreen swipe-back navigation via React Router history
 - Web Audio API chimes with fallback visual toast banners
+
+## Security & Input Validation
+- Path-traversal protection on file preview/download routes
+- Strict MIME-type allowlist (pplication/pdf, image/jpeg, image/png, image/webp)
+- Constant-time PIN comparison and 12-hour signed JWT sessions
