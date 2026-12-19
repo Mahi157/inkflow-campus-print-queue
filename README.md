@@ -188,3 +188,7 @@ Uploaded student PDFs and images are stored temporarily on disk and automaticall
 - Responsive mobile-first layout for campus smartphones and counter tablets
 - Native trackpad/touchscreen swipe-back navigation via React Router history
 - Web Audio API chimes with fallback visual toast banners
+
+## Verification Commands
+- **Backend syntax check:** `node --check server/server.js`
+- **Frontend production build:** `cd client && npm run build`
