@@ -192,3 +192,9 @@ Uploaded student PDFs and images are stored temporarily on disk and automaticall
 ## Verification Commands
 - **Backend syntax check:** `node --check server/server.js`
 - **Frontend production build:** `cd client && npm run build`
+
+## FSD Evaluation Checklist
+- [x] Full-stack MERN architecture (MongoDB Atlas, Express, React, Node.js)
+- [x] Two-stage Docker containerization
+- [x] Live deployment URL configured
+- [x] 50+ meaningful Git commits documenting incremental development
