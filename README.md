@@ -198,3 +198,12 @@ Uploaded student PDFs and images are stored temporarily on disk and automaticall
 - [x] Two-stage Docker containerization
 - [x] Live deployment URL configured
 - [x] 50+ meaningful Git commits documenting incremental development
+
+## Environment Variables Reference
+
+| Variable | Required | Description |
+| :--- | :--- | :--- |
+| `PORT` | Yes | Server port (default `5000`) |
+| `MONGO_URI` | Yes | MongoDB Atlas connection string |
+| `SHOPKEEPER_PIN` | Yes | Numeric PIN for `/admin` counter login |
+| `JWT_SECRET` | Yes | Secret key for signing admin JWT tokens |
