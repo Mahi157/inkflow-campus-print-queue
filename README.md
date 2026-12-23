@@ -218,3 +218,8 @@ Uploaded student PDFs and images are stored temporarily on disk and automaticall
 - Students submit issues at `/support` with optional `#IF-XXX` token reference
 - System generates sequential `#GRV-101` tracking IDs
 - Shopkeepers review and resolve open tickets inside `/admin`
+
+## Performance & Bundle Optimizations
+- Multi-stage Alpine Docker build strips devDependencies from production image
+- Vite production bundling with tree-shaken Tailwind CSS
+- Lightweight Web Audio API chimes with zero external audio asset overhead
