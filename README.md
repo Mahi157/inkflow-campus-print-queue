@@ -207,3 +207,9 @@ Uploaded student PDFs and images are stored temporarily on disk and automaticall
 | `MONGO_URI` | Yes | MongoDB Atlas connection string |
 | `SHOPKEEPER_PIN` | Yes | Numeric PIN for `/admin` counter login |
 | `JWT_SECRET` | Yes | Secret key for signing admin JWT tokens |
+
+## Token Lifecycle States
+1. **Queued** — Order received and waiting in shopkeeper queue
+2. **Printing** — Active print job or manual packing in progress
+3. **Ready** — Completed and ready for student pickup at counter
+4. **PickedUp** — Handed over to student; uploaded files purged from disk
