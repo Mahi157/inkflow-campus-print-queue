@@ -213,3 +213,8 @@ Uploaded student PDFs and images are stored temporarily on disk and automaticall
 2. **Printing** — Active print job or manual packing in progress
 3. **Ready** — Completed and ready for student pickup at counter
 4. **PickedUp** — Handed over to student; uploaded files purged from disk
+
+## Grievance Ticket Workflow
+- Students submit issues at `/support` with optional `#IF-XXX` token reference
+- System generates sequential `#GRV-101` tracking IDs
+- Shopkeepers review and resolve open tickets inside `/admin`
