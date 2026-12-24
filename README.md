@@ -228,3 +228,12 @@ Uploaded student PDFs and images are stored temporarily on disk and automaticall
 - **ECONNREFUSED on /api:** Ensure backend server is running on port 5000 before starting Vite
 - **Atlas Connection Error:** Whitelist `0.0.0.0/0` in MongoDB Atlas Network Access
 - **Audio Alerts Blocked:** Click anywhere on the dashboard once to unlock browser AudioContext
+
+## Repository Structure
+```text
+inkflow/
++-- client/          # React 18 + Vite + Tailwind frontend
++-- server/          # Express 4 + Mongoose 8 REST API
++-- Dockerfile       # Two-stage production container
++-- render.yaml      # Render infrastructure blueprint
+```
