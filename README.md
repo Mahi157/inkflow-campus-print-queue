@@ -223,3 +223,8 @@ Uploaded student PDFs and images are stored temporarily on disk and automaticall
 - Multi-stage Alpine Docker build strips devDependencies from production image
 - Vite production bundling with tree-shaken Tailwind CSS
 - Lightweight Web Audio API chimes with zero external audio asset overhead
+
+## Local Troubleshooting
+- **ECONNREFUSED on /api:** Ensure backend server is running on port 5000 before starting Vite
+- **Atlas Connection Error:** Whitelist `0.0.0.0/0` in MongoDB Atlas Network Access
+- **Audio Alerts Blocked:** Click anywhere on the dashboard once to unlock browser AudioContext
