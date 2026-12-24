@@ -237,3 +237,9 @@ inkflow/
 +-- Dockerfile       # Two-stage production container
 +-- render.yaml      # Render infrastructure blueprint
 ```
+
+## Demo Walkthrough
+1. Open `/print` to upload a PDF or image and verify live INR pricing.
+2. Browse `/manuals` to filter B.Tech lab manuals by semester and add to cart.
+3. Checkout to receive an `#IF-XXX` token and monitor status on `/track`.
+4. Open `/admin` with PIN `1234` to process orders and resolve grievances.
