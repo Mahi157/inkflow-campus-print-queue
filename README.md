@@ -248,3 +248,6 @@ inkflow/
 - Maximum 10 files per order upload batch
 - Maximum 25 MB per uploaded PDF or image file
 - Supported extensions: `.pdf`, `.jpg`, `.jpeg`, `.png`, `.webp`
+
+## License & Attribution
+Released under the MIT License. Built as a Full-Stack Development (MERN) engineering project.
