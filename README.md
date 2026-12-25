@@ -243,3 +243,8 @@ inkflow/
 2. Browse `/manuals` to filter B.Tech lab manuals by semester and add to cart.
 3. Checkout to receive an `#IF-XXX` token and monitor status on `/track`.
 4. Open `/admin` with PIN `1234` to process orders and resolve grievances.
+
+## API Rate & Upload Limits
+- Maximum 10 files per order upload batch
+- Maximum 25 MB per uploaded PDF or image file
+- Supported extensions: `.pdf`, `.jpg`, `.jpeg`, `.png`, `.webp`
